@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/* ===== PREZI ZOOM ANIMATIONS ===== */
+
+/* Forward zoom: current view flies INTO clicked card (scales up toward click point) */
+@keyframes preziFlyIn {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  40% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    transform: scale(15);
+    opacity: 0;
+    filter: blur(12px);
+  }
+}
+
+/* Forward zoom: new content arrives from deep zoom (tiny to full) */
+@keyframes preziArriveForward {
+  0% {
+    transform: scale(0.02) rotate(-2deg);
+    opacity: 0;
+    filter: blur(12px);
+  }
+  40% {
+    opacity: 0.6;
+    filter: blur(4px);
+    transform: scale(0.4) rotate(-0.5deg);
+  }
+  70% {
+    opacity: 1;
+    filter: blur(1px);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+/* Backward zoom: current view shrinks away (full to tiny) */
+@keyframes preziShrink {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.02) rotate(2deg);
+    opacity: 0;
+    filter: blur(12px);
+  }
+}
+
+/* Backward zoom: previous content returns from zoomed-in state */
+@keyframes preziArriveBackward {
+  0% {
+    transform: scale(15);
+    opacity: 0;
+    filter: blur(12px);
+  }
+  40% {
+    opacity: 0.6;
+    filter: blur(4px);
+    transform: scale(2);
+  }
+  70% {
+    opacity: 1;
+    filter: blur(1px);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+.prezi-fly-in {
+  animation: preziFlyIn 750ms cubic-bezier(0.55, 0, 1, 0.45) forwards;
+  transform-origin: var(--prezi-ox, 50%) var(--prezi-oy, 50%);
+}
+
+.prezi-arrive-forward {
+  animation: preziArriveForward 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.prezi-shrink {
+  animation: preziShrink 750ms cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+.prezi-arrive-backward {
+  animation: preziArriveBackward 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: var(--prezi-ox, 50%) var(--prezi-oy, 50%);
+}
+
+/* ===== CARD ANIMATIONS ===== */
+
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-enter {
+  opacity: 0;
+  animation: cardEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ===== STAR TWINKLE ===== */
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+.star {
+  animation: twinkle var(--tw-dur, 3s) ease-in-out infinite;
+  animation-delay: var(--tw-del, 0s);
+}
+
+/* ===== FLOATING ===== */
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.float-y {
+  animation: floatY 4s ease-in-out infinite;
+}
+
+/* ===== GLOW PULSE ===== */
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(124, 58, 237, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(124, 58, 237, 0.6); }
+}
+
+/* ===== PROGRESS BAR FILL ===== */
+
+@keyframes progressFill {
+  from { width: 0%; }
+}
+
+.progress-fill {
+  animation: progressFill 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ===== ORBIT RING ===== */
+
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ===== SCROLLBAR ===== */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* ===== STATUS DOT ===== */
+
+@keyframes statusPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.7; }
+}
+
+.status-online {
+  animation: statusPulse 2s ease-in-out infinite;
+}
